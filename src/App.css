@@ -1,0 +1,280 @@
+/* App.css */
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+}
+
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.App {
+  width: 100%;
+  min-height: 100vh;
+  background-color: white;
+}
+
+
+.hero {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.hero-carousel {
+  width: 100%;
+  height: 100%;
+}
+
+.carousel {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  width: 100%; /* 100% por cada slide */
+  height: 100%;
+  animation: slide 9s infinite ease-in-out;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  flex: 0 0 100%; /* que cada slide ocupe el 100% */
+  overflow: hidden;
+}
+
+.slide-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@keyframes slide {
+  0%   { transform: translateX(0%); }
+  33%  { transform: translateX(-100%); }
+  66%  { transform: translateX(-200%); }
+  100% { transform: translateX(0%); }
+}
+
+
+.enrollment {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+  background-color: #fff;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 250px;
+  height: 200px;
+  background: #f9f9f9;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.icon {
+  font-size: 48px;
+  color: #ff6b00;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  text-align: center;
+}
+
+.card-text .title {
+  font-weight: bold;
+  font-size: 16px;
+  margin: 0;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.card-text .subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.card-text .desc {
+  font-size: 14px;
+  color: #666;
+}
+
+
+.steps {
+  padding: 40px 20px;
+  background: #f9f9f9;
+}
+
+
+.step {
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: #000000;
+}
+
+.steps-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+.steps-title {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.steps-grid {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.column {
+  flex: 1;
+}
+
+.step {
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  font-size: 1rem;
+}
+
+.step-icon {
+  margin-right: 0.5rem;
+  color: #ff6600;
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+.back-button {
+  margin-top: 2rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.7rem 1.5rem;
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.back-button:hover {
+  background-color: #e65c00;
+}
+
+.v.hero-simple {
+  width: 100%;
+  height: auto; /* O usa 100vh si quieres que cubra toda la pantalla */
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.hero-image-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image-wrapper a {
+  display: block; /* Asegura que el enlace ocupe todo el espacio de la imagen */
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Para mantener buena proporción sin distorsión */
+  display: block;
+}
+
+
+.about-us {
+  padding: 40px;
+  background-color: #f4f4f4;
+}
+
+.about-us-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-us-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+.about-us-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-us-title {
+  color: #FF0000;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.about-us-description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.about-us-image {
+  flex: 1;
+  min-width: 300px;
+  height: 100%; /* Asegura que la imagen ocupe toda la altura */
+  overflow: hidden;
+}
+
+.about-us-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Mantiene la proporción de la imagen sin distorsionarla */
+  display: block;
+}
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+// src/main.jsx o src/index.jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+import './index.css';
+import Layout from '../src/plantillas/Layout';
+import App from './App';
+import Nosotros from '../src/paginas/Nosotros';
+import Contacto from '../src/paginas/Contacto';
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<App />} />
+          <Route path="nosotros" element={<Nosotros />} />
+          <Route path="contacto" element={<Contacto />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  </React.StrictMode>
+);

@@ -1,0 +1,97 @@
+.nosotros-page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: white;
+}
+
+.nosotros-hero {
+  position: relative;
+  width: 100%;
+  height: auto;
+  /* Puedes ajustar el alto si lo deseas */
+  overflow: hidden;
+}
+
+.hero-image-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Muy importante para que no se deforme ni se salga */
+  display: block;
+}
+
+.nosotros-contenido {
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+}
+
+.nosotros-contenido .container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.quienes-somos {
+  margin: 40px;
+
+}
+
+.quienes-somos h2 {
+  color: #333;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.quienes-somos p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.columnas-mision-vision {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin: 2rem;
+}
+
+.columna {
+  flex: 1;
+  min-width: 300px;
+  background-color: white;
+  border-radius: 15px;
+}
+
+.columna h2 {
+  color: #333;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.columna p {
+  color: #555;
+  line-height: 1.6;
+  padding: 1rem;
+}
+
+.imagen-contenedor {
+  position: relative;
+  width: 100%;
+  height: 275px;
+  /* Puedes ajustar el alto aquí */
+  overflow: hidden;
+  border-radius: 8px;
+  /* Esto es opcional, para bordes redondeados */
+}
+
+.imagen-contenedor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Hace que la imagen cubra el contenedor sin distorsionar */
+  object-position: center;
+  /* Asegura que la imagen esté centrada */
+}
