@@ -1,0 +1,38 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 100px; /* o lo que prefieras */
+    background-color: white;
+  }
+
+
+.user-icon {
+  font-size: 24px;
+  color: #000;
+  margin-top: 10px; /* Solo afectará al ícono */
+}
+
+
+  
+  .logo {
+    height: 100%;
+    width: 80px; /* o el tamaño que desees para el logo */
+    display: flex;
+    align-items: center;
+  }
+  
+  .logo img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain; /* puedes cambiar a cover si quieres que llene más */
+  }
+  
+  .nav a {
+    margin-left: 16px;
+    text-decoration: none;
+    font-weight: bold ;
+    color: #333;
+    font-size: 15px;
+  }
