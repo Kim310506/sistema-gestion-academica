@@ -3,27 +3,19 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
-    height: 100px; /* o lo que prefieras */
+    height: 80px; /* o lo que prefieras */
     background-color: white;
   }
-
-
-.user-icon {
-  font-size: 24px;
-  color: #000;
-  margin-top: 10px; /* Solo afectará al ícono */
-}
-
-
+  
   
   .logo {
     height: 100%;
-    width: 80px; /* o el tamaño que desees para el logo */
+    width: 200px; /* o el tamaño que desees para el logo */
     display: flex;
     align-items: center;
   }
   
-  .logo img {
+  .logoimg {
     height: 100%;
     width: 100%;
     object-fit: contain; /* puedes cambiar a cover si quieres que llene más */
@@ -33,6 +25,6 @@
     margin-left: 16px;
     text-decoration: none;
     font-weight: bold ;
-    color: #333;
+    color: #0d7eb2;
     font-size: 15px;
   }

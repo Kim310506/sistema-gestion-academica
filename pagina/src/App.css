@@ -1,4 +1,6 @@
 /* App.css */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap');
 
 body {
   margin: 0;
@@ -18,11 +20,6 @@ body {
 }
 
 
-.hero {
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
 
 .hero-carousel {
   width: 100%;
@@ -78,7 +75,7 @@ body {
 .card {
   width: 250px;
   height: 200px;
-  background: #f9f9f9;
+  background: #003cba;
   border-radius: 16px;
   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   display: flex;
@@ -86,16 +83,18 @@ body {
   align-items: center;
   justify-content: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Raleway', sans-serif;
 }
 
 .card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  background: #002e91;
 }
 
 .icon {
   font-size: 48px;
-  color: #ff6b00;
+  color: #9ebb1a;
   margin-bottom: 10px;
 }
 
@@ -108,19 +107,14 @@ body {
   font-size: 16px;
   margin: 0;
   text-transform: uppercase;
-  color: #000000;
+  color: #b5d81a;
 }
 
 .card-text .subtitle {
   font-size: 14px;
-  color: #555;
+  color: #ffffff;
   margin-top: 5px;
   text-transform: uppercase;
-}
-
-.card-text .desc {
-  font-size: 14px;
-  color: #666;
 }
 
 
@@ -173,7 +167,7 @@ body {
 
 .step-icon {
   margin-right: 0.5rem;
-  color: #ff6600;
+  color: #003cba;
   font-size: 1.2rem;
   vertical-align: middle;
 }
@@ -184,7 +178,7 @@ body {
   margin-left: auto;
   margin-right: auto;
   padding: 0.7rem 1.5rem;
-  background-color: #ff6600;
+  background-color: #003cba;
   color: white;
   border: none;
   border-radius: 8px;
@@ -194,7 +188,7 @@ body {
 }
 
 .back-button:hover {
-  background-color: #e65c00;
+  background-color: #003cba;
 }
 
 .v.hero-simple {
@@ -236,7 +230,7 @@ body {
 .about-us-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 2rem;
   align-items: center;
 }
 
@@ -246,14 +240,19 @@ body {
 }
 
 .about-us-title {
-  color: #FF0000;
-  font-size: 2.5rem;
+  font-family: "Special Gothic Expanded One", sans-serif;
+  color: #003cba;
+  font-size: 2.3rem;
   margin-bottom: 20px;
-  font-weight: bold;
+}
+
+.spancolor{
+  color: #9ebb1a;
 }
 
 .about-us-description {
-  font-size: 1.2rem;
+  font-size: .9rem;
+  font-family: 'Raleway', sans-serif;
   line-height: 1.6;
   margin-bottom: 20px;
   color: #333;
@@ -273,8 +272,347 @@ body {
   display: block;
 }
 
+.info-nosotros{
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.info-nosotros img{
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+}
 
 
 
 
 
+
+
+
+.hero {
+  position: relative;
+  background-image: url('../src/assets/imgstudients.jpg') !important; 
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;    
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-title {
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 0;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-subtitle {
+  font-family: "Raleway", sans-serif;
+  color: rgba(255, 255, 255, 0.77);
+  font-size: 1.4rem;
+  margin: 10px 0 20px;
+}
+
+.hero-button {
+  background-color: #9ebb1a; 
+  color: #003cba;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 600;
+  font-size: 1.35rem;
+  transition: background 0.4s ease-in-out;
+}
+
+.hero-button:hover{
+  background-color: #003cba;
+  color: white;
+}
+
+/*botón scroll*/
+.scroll-down-button {
+  position: absolute;
+  bottom: 5%;
+  margin-top: 2rem;
+  background: #00000069;
+  border-radius: 200%;
+  border: 3px solid #89a416;
+  color: #89a416;
+  font-size: 2rem;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+  padding: 2rem 3rem;
+}
+
+.scroll-down-button:hover{
+  border: 3px solid #b7da1c;
+  color: #b7da1c;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+
+/*frase section*/
+
+.frase{
+  background-image: url('../src/assets/frase-background.png');
+  background-size: cover;
+  background-position: center bottom 30%;
+  height: 30vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fr-text{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.frase-h3{
+  position: relative;
+  padding: 0 2rem;
+}
+
+.quote-left{
+  position: absolute;
+  top: 0;
+  left: -30px;
+  font-size: 2rem;
+  color: #77c801;
+}
+
+.quote-right{
+  position: absolute;
+  bottom: 0;
+  right: -30px;
+  font-size: 2rem;
+  color: #77c801;
+}
+
+.fr-text h3{
+  font-family: 'Raleway', sans-serif;
+  color: #ffffff;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.fr-text p{
+  font-family: 'Raleway', sans-serif;
+  font-size: 1rem;
+  color: #97ff00;
+}
+
+/*noticias  section*/
+
+.noticias{
+  background-image: url('../src/assets/noticiasbg.png');
+  background-position: center;
+  background-attachment: fixed ;
+  background-size: cover;
+  padding: 4rem 0rem;
+}
+
+.noticias-header{
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.noticias-header h2{
+  color: #003cba;
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-size: 2.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.noticias-header p{
+  font-family: 'Raleway', sans-serif;
+  color: #333;
+  font-size: 1rem;
+}
+
+.car-cont{
+  width: 92%;
+  margin: 0 auto;
+}
+
+.blog-info img{
+  user-select: none;
+}
+
+.blog-text{
+  background: #d5d5d5;
+  font-family: 'Raleway', sans-serif;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  color: #003cba;
+}
+
+.react-multi-carousel-track{
+  user-select: none !important;
+  align-items: center !important;
+}
+
+
+
+
+/*social media*/
+.media{
+  background-image: url('../src/assets/media\ background.jpeg') !important; 
+  background-position: center;
+  background-size: cover;
+  height: 50vh;
+}
+
+.social{
+  display: flex;
+  justify-content: center;
+  backdrop-filter:brightness(0.4);
+  height: 50vh;
+}
+
+.social-text{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.social-text h2{
+  font-family: "Raleway", sans-serif;
+  color: #ffffffc4;
+  font-size: 2rem;
+  margin-bottom: 0;
+}
+
+.redes{
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.redes a{
+  color: #ffffffc4;
+  font-size: 2.5rem;
+}
+
+.redes a:hover{
+  color: #9ebb1a;
+}
+
+
+/*section escoge*/
+.escoge{
+  margin: 2rem 3rem;
+}
+
+.matricula{
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.img-matricula{
+  width: 50%;
+}
+
+.img-matricula img{
+  width: 100%;
+  height: 100%;
+}
+
+.escoge-text{
+  width: 50%;
+  background: #89a416;
+}
+
+.escoge-text h2{
+  color: #003cba;
+}
+
+.escoge-text p{
+  color: rgba(0, 0, 0, 0.742);
+}
+
+
+/*sedes section*/
+
+.sedes{
+  overflow: hidden;
+}
+
+.mapita{
+  position: relative;
+  height:95vh;
+
+}
+
+.info-map{
+  position: absolute;
+  background:#77c801;
+  border-radius: 20px 20px 0 0;
+  width: 400px;
+  height: 65%;
+  padding: 2rem;
+  left: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  bottom: 0;
+}
+
+.directions{
+  top: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 80%;
+}
+
+.info-map-text h2{
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-size: 2.4rem;
+  line-height: 3rem;
+  color: #003cba;
+}
+
+.sede-direction{
+  background-color: transparent;
+  color: #000000;
+  font-family: 'Raleway', sans-serif;
+  transition: background 0.4s ease-in-out;
+  border: 1px solid;
+}
+
+.sede-direction:hover{
+  background-color: #ff5517;
+  color: #ebebeb;
+  border: 1px solid;
+}

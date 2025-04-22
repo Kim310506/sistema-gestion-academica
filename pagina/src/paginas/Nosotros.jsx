@@ -9,9 +9,10 @@ const Nosotros = () => {
 
             <section className="nosotros-hero">
                 <div className="hero-image-wrapper">
-                    <div>
-                        <img src="/src/assets/5.png" alt="Matrícula" />
-                    </div>
+                
+                </div>
+                <div className='nosotros-text'>
+                    Sobre Nosotros
                 </div>
             </section>
 
@@ -33,7 +34,7 @@ const Nosotros = () => {
                     <div className="columnas-mision-vision">
                         <div className="columna">
                             <div className="imagen-contenedor">
-                                <img src="/src/assets/6.png" alt="Misión" />
+                                <img src="/src/assets/6.gif" alt="Misión" />
                             </div>
                             <h2>Nuestra misión</h2>
                             <p>

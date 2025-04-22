@@ -1,3 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap');
+
+
 .nosotros-page {
   width: 100%;
   min-height: 100vh;
@@ -5,11 +9,23 @@
 }
 
 .nosotros-hero {
+  background-image: linear-gradient(190deg, #ffffff0d 20%, #000000c7 80%), url('../src/assets/sedeolivos.jpg');
   position: relative;
   width: 100%;
-  height: auto;
+  height: 60vh;
+  background-size: cover;
+  background-position: center;
   /* Puedes ajustar el alto si lo deseas */
   overflow: hidden;
+}
+
+.nosotros-text{
+  position: absolute;
+  color: white;
+  left: 10%;
+  bottom: 10%;
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-size: 3rem;
 }
 
 .hero-image-wrapper {
@@ -95,3 +111,6 @@
   object-position: center;
   /* Asegura que la imagen esté centrada */
 }
+
+
+/*carousel*/
