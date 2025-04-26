@@ -228,6 +228,7 @@ export default function ContratoEmpleado() {
               <CFormInput
                 type="number"
                 name="sueldo"
+                step="0.01"
                 value={contratoActual ? contratoActual.sueldo : nuevoContrato.sueldo}
                 onChange={handleChange}
               />

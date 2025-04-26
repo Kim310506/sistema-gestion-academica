@@ -1,15 +1,17 @@
 const express = require("express");
 const router = express.Router();
-const db = require("../db/db"); // tu conexión a la base de datos
+const gradoController = require("../controllers/gradosController");
 
-router.get("/", (req, res) => {
-  db.query("SELECT * FROM grados", (err, results) => {
-    if (err) {
-      console.error("Error al obtener grados:", err);
-      return res.status(500).json({ error: "Error en el servidor" });
-    }
-    res.json(results);
-  });
-});
+// Obtener todos los grados
+router.get("/", gradoController.getGrados);
+
+// Obtener los cursos de un grado específico
+router.get("/:id/cursos", gradoController.getCursosPorGrado);
+
+// Crear un nuevo grado
+router.post("/", gradoController.crearGrado);
+
+// Nueva ruta para agregar un curso a un grado específico
+router.post("/:id/curso", gradoController.agregarCursoAGrado); // <- NUEVA RUTA
 
 module.exports = router;

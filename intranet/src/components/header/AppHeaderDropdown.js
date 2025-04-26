@@ -31,7 +31,7 @@ const AppHeaderDropdown = () => {
         <span className="ms-2 fw-semibold">{username}</span>
       </CDropdownToggle>
       <CDropdownMenu className="pt-0" placement="bottom-end">
-        <CDropdownHeader className="bg-body-secondary fw-semibold mb-2">Cuenta</CDropdownHeader>
+        <CDropdownHeader className="bg-body-secondary fw-semibold mb-2">¡Bienvenido!</CDropdownHeader>
         <CDropdownItem href="#">
           <CIcon icon={cilUser} className="me-2" />
           Perfil

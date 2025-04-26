@@ -10,6 +10,8 @@ const empleadoRoutes = require("./routes/empleados");
 const apoderadoRoutes = require("./routes/apoderado"); // ✅ nuevo
 const contratoRoutes = require("./routes/contrato");
 const usuarioRoutes = require("./routes/usuario");
+const matriculaRoutes = require("./routes/matricula");
+const pensionRoutes = require("./routes/pension");
 
 // Middlewares
 app.use(cors());
@@ -29,6 +31,8 @@ app.use("/api/empleados", empleadoRoutes);
 app.use("/api/apoderados", apoderadoRoutes);
 app.use("/api/contratos", contratoRoutes);
 app.use("/api/usuario", usuarioRoutes);
+app.use("/api/matricula", matriculaRoutes);
+app.use("/api/pension", pensionRoutes);
 
 const PORT = 3001;
 app.listen(PORT, "0.0.0.0", () => {
