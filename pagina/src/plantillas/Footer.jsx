@@ -10,7 +10,6 @@ export default function Footer() {
       <div className="footer-container">
         <div className="footer-logo">
           <img src="/src/assets/logosinfondo.png" alt="" />
-          <h2>Institución Educativa</h2>
           <p>Formando líderes del mañana</p>
         </div>
 

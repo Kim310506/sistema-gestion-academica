@@ -593,7 +593,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  width: 80%;
+  width: 100%;
 }
 
 .info-map-text h2{

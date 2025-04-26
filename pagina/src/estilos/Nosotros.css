@@ -23,9 +23,9 @@
   position: absolute;
   color: white;
   left: 10%;
-  bottom: 10%;
+  bottom: 20%;
   font-family: "Special Gothic Expanded One", sans-serif;
-  font-size: 3rem;
+  font-size: 3.5rem;
 }
 
 .hero-image-wrapper {
@@ -46,7 +46,7 @@
   background-color: #f8f9fa;
 }
 
-.nosotros-contenido .container {
+.container {
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -57,14 +57,17 @@
 }
 
 .quienes-somos h2 {
-  color: #333;
-  margin-bottom: 10px;
+  font-family: "Raleway", sans-serif;
+  color: #000000;
+  margin-bottom: 20px;
   text-align: center;
+  font-size: 2.3rem;
 }
 
 .quienes-somos p {
   color: #555;
   line-height: 1.6;
+  font-family: "Raleway", sans-serif;
 }
 
 .columnas-mision-vision {
@@ -113,4 +116,106 @@
 }
 
 
-/*carousel*/
+/*section valores*/
+
+.valores {
+  background-color: #efefef;
+  padding: 3rem 2rem;
+}
+
+.valores h2{
+  color: #000000;
+  font-family: 'Raleway', sans-serif;
+  font-size: 2.3rem;
+  margin-bottom: 1rem;
+
+}
+
+.value-text{
+  color: #000000;
+  font-family: 'Raleway', sans-serif;
+  font-size: 1rem;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.valor-item {
+  background: #ffffff;
+  border: 2px solid #003cba;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+  color: #000000;
+  font-family: 'Raleway', sans-serif;
+}
+
+.valor-item:hover {
+  background-color: #003cba;
+  color: #ffffff;
+}
+
+.valor-item h3 {
+  color: #95b700;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.valor-item h3:hover{
+  color: #b0cf23;
+}
+
+.valor-item p {
+  font-size: 1.1rem;
+}
+
+/* TESTIMONIOS */
+.testimonios {
+  background-color: #b7da1c;
+  color: #000000;
+  padding: 3rem 5rem;
+
+  font-family: 'Raleway', sans-serif;
+}
+
+.testimonios h2 {
+  color: #003cba;
+  font-size: 2.3rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.testimonios .tes-text{
+  text-align: center;
+  color: #000000;
+  font-family: 'Raleway', sans-serif;
+  font-size: 1rem;
+}
+
+.testimonios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(200px, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.testimonio-item {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 60, 186, 0.2);
+  font-style: italic;
+  position: relative;
+}
+
+.testimonio-item span {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+  color: #003cba;
+}

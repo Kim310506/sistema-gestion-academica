@@ -7,7 +7,7 @@
 .contacto-hero {
     position: relative;
     width: 100%;
-    height: auto;
+    height: 60vh;
     /* Puedes ajustar el alto si lo deseas */
     overflow: hidden;
 }
@@ -21,8 +21,10 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    background-position: center;
     /* Muy importante para que no se deforme ni se salga */
     display: block;
+    background-attachment: fixed;
 }
 
 .contacto-contenido {

@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+.tabs-buttons {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  width: 25%;
+  gap: 1rem;
+
+  }
+  
+  .tabs-buttons button {
+    padding: 12px 24px;
+    margin-right: 10px;
+    border: none;
+    cursor: pointer;
+    background: #ededed;
+    border-radius: 4px;
+    color: #003cba;
+  }
+  
+  .tabs-buttons button.active {
+    background: #003cba;
+    color: white;
+  }
+  
+  .tab-content {
+    position: relative;
+    width: 75%;
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 18px 50px -10px;
+  }
+  
+  .image {
+    width: 300px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  .text-content {
+    position: relative;
+    background: #b7da1c;
+    padding: 20px;
+    border-radius: 8px;
+    width: 100%;
+    color: black;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+
+  .tabs-container{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-family: 'Raleway', sans-serif;
+  }

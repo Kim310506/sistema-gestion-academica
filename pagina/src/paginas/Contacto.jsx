@@ -8,9 +8,7 @@ const Contacto = () => {
         <div className="contacto-page">
             <section className="contacto-hero">
                 <div className="hero-image-wrapper">
-                    <div>
-                        <img src="/src/assets/5.png" alt="Contacto" />
-                    </div>
+                        <img src="\src\assets\media background.jpeg" alt="Contacto" />
                 </div>
             </section>
 
