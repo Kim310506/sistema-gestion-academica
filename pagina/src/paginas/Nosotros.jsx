@@ -34,7 +34,7 @@ const Nosotros = () => {
                     <div className="columnas-mision-vision">
                         <div className="columna">
                             <div className="imagen-contenedor">
-                                <img src="/src/assets/6.gif" alt="Misión" />
+                                <img src="/src/assets/mision.png" alt="Misión" />
                             </div>
                             <h2>Nuestra misión</h2>
                             <p>
@@ -45,7 +45,7 @@ const Nosotros = () => {
 
                         <div className="columna">
                             <div className="imagen-contenedor">
-                                <img src="/src/assets/publico-objetivo.png" alt="Visión" />
+                                <img src="/src/assets/vision.png" alt="Visión" />
                             </div>
                             <h2>Nuestra visión</h2>
                             <p>
