@@ -48,22 +48,10 @@ const _nav = [
     name: 'Datos Personales',
   },
   {
-    component: CNavGroup,
+    component: CNavItem,
     name: 'Estudiantes',
     to: '/datos/lista_estudiantes',
     icon: <CIcon icon={cilPuzzle} customClassName="nav-icon" />,
-    items: [
-      {
-        component: CNavItem,
-        name: 'Lista de Estudiantes',
-        to: '/datos/lista_estudiantes',
-      },
-      {
-        component: CNavItem,
-        name: 'Registrar',
-        to: '/datos/registrar_estudiantes',
-      },
-    ],
   },
   {
     component: CNavGroup,
@@ -79,7 +67,7 @@ const _nav = [
       {
         component: CNavItem,
         name: 'Registrar',
-        to: '/datos/registrar-empleados',
+        to: '/datos/registrar_empleados',
       },
     ],
   },
@@ -88,10 +76,21 @@ const _nav = [
     name: 'Pagos',
   },
   {
-    component: CNavItem,
+    component: CNavGroup,
     name: 'Matrícula',
-    to: '/pagos/matricula',
     icon: <CIcon icon={cilPencil} customClassName="nav-icon" />,
+    items: [
+      {
+        component: CNavItem,
+        name: 'Crear',
+        to: '/datos/matricula',
+      },
+      {
+        component: CNavItem,
+        name: 'Renovar',
+        to: '/pagos/renovar_matricula',
+      },
+    ],
   },
   {
     component: CNavItem,

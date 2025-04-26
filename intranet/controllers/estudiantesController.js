@@ -1,6 +1,8 @@
 // controllers/estudiantesController.js
 const db = require("../db/db");
-
+const bcrypt = require("bcrypt");
+const moment = require('moment');  // Asegúrate de tener esto importado
+const saltRounds = 10; 
 exports.getEstudiantes = (req, res) => {
   db.query("SELECT * FROM estudiante", (err, rows) => {
     if (err) {
@@ -18,10 +20,9 @@ exports.getEstudiantes = (req, res) => {
   });
 };
 exports.createEstudiante = (req, res) => {
-  const {
-    estudiante,  // Recibimos todos los datos del estudiante
-    apoderados,  // Recibimos los datos de los apoderados
-  } = req.body;
+  console.log("DATOS RECIBIDOS:", req.body);
+
+  const { estudiante, apoderados, matricula } = req.body;
 
   const {
     codigo,
@@ -33,46 +34,135 @@ exports.createEstudiante = (req, res) => {
     direccion,
     telefono,
     email,
+    password,
   } = estudiante;
 
-  // Insertamos el estudiante en la base de datos
-  const queryEstudiante = `
-    INSERT INTO estudiante (codigo, nombres, apellidos, fec_nacimiento, dni, sexo, direccion, telefono, email, estado)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `;
+  const nombresArray = nombres.trim().split(' ');
+  const apellidosArray = apellidos.trim().split(' ');
 
-  db.query(queryEstudiante, [codigo, nombres, apellidos, fec_nacimiento, dni, sexo, direccion, telefono, email, 'Activo'], (err, result) => {
+  const primerNombre = nombresArray[0].toLowerCase();
+  const inicialApellido1 = apellidosArray[0]?.charAt(0).toLowerCase() || '';
+  const inicialApellido2 = apellidosArray[1]?.charAt(0).toLowerCase() || '';
+
+  const username = `${primerNombre}${inicialApellido1}${inicialApellido2}`;
+
+  bcrypt.hash(dni, saltRounds, (err, hashedPassword) => {
     if (err) {
-      console.error("Error al crear estudiante", err);
-      return res.status(500).send("Error al crear estudiante");
+      console.log("Contraseña recibida:", dni);
+      console.error('Error al encriptar la contraseña', err);
+      return res.status(500).send('Error al encriptar la contraseña');
     }
 
-    const estudianteId = result.insertId; // Obtener el ID del estudiante recién creado
+    const insertEstudianteQuery = `
+      INSERT INTO estudiante (codigo, nombres, apellidos, fec_nacimiento, dni, sexo, direccion, telefono, email, estado)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Activo')
+    `;
 
-    // Ahora, insertamos los apoderados en la base de datos
-    apoderados.forEach((apoderado) => {
-      const { nombres, apellidos, dni, direccion, telefono, email, parentezco } = apoderado;
-
-      const queryApoderado = `
-        INSERT INTO apoderado (nombres, apellidos, dni, direccion, telefono, email, parentezco, id_estudiante)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-      `;
-
-      db.query(queryApoderado, [nombres, apellidos, dni, direccion, telefono, email, parentezco, estudianteId], (err) => {
+    db.query(
+      insertEstudianteQuery,
+      [codigo, nombres, apellidos, fec_nacimiento, dni, sexo, direccion, telefono, email],
+      (err, result) => {
         if (err) {
-          console.error("Error al crear apoderado", err);
-          return res.status(500).send("Error al crear apoderado");
+          console.error('Error al crear estudiante', err);
+          return res.status(500).send('Error al crear estudiante');
         }
-      });
-    });
 
-    // Enviar respuesta de éxito
-    res.json({ message: "Estudiante y apoderados creados correctamente", id: estudianteId });
+        const estudianteId = result.insertId;
+        console.log("Contraseña recibida:", dni);
+
+        // 1. Insertamos el usuario
+        const insertUsuarioQuery = `
+          INSERT INTO usuario (username, password, estado, fecha_creacion, cargo)
+          VALUES (?, ?, 'Activo', NOW(), 'Estudiante')
+        `;
+
+        db.query(insertUsuarioQuery, [username, hashedPassword], (err) => {
+          if (err) {
+            console.error('Error al crear usuario', err);
+            return res.status(500).send('Error al crear usuario');
+          }
+
+          // 2. Insertamos apoderados
+          apoderados.forEach((apoderado) => {
+            const {
+              nombres,
+              apellidos,
+              dni,
+              direccion,
+              telefono,
+              email,
+              parentezco,
+            } = apoderado;
+
+            const insertApoderadoQuery = `
+              INSERT INTO apoderado (nombres, apellidos, dni, direccion, telefono, email, parentezco, id_estudiante)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            `;
+
+            db.query(insertApoderadoQuery, [nombres, apellidos, dni, direccion, telefono, email, parentezco, estudianteId], (err) => {
+              if (err) {
+                console.error('Error al crear apoderado', err);
+              }
+            });
+          });
+
+          // 3. Insertamos matrícula
+          const { grado, pago, fecha, pension } = matricula;
+          const insertMatriculaQuery = `
+            INSERT INTO matricula (id_estudiante, id_grado, pago, fecha, pension)
+            VALUES (?, ?, ?, ?, ?)
+          `;
+
+          db.query(insertMatriculaQuery, [estudianteId, grado, pago, fecha, pension], (err, matriculaResult) => {
+            if (err) {
+              console.error('Error al crear matrícula', err);
+              return res.status(500).send('Error al crear matrícula');
+            }
+
+            const matriculaId = matriculaResult.insertId;
+            const anioMatricula = moment(fecha, "YYYY-MM-DD").year();  // Año de la matrícula
+            const start = moment(fecha, "YYYY-MM-DD").add(1, 'month');  // Comienza el siguiente mes
+            const end = moment(`${anioMatricula}-12-15`, "YYYY-MM-DD");  // 15 de diciembre del año de la matrícula
+            
+            const pensiones = [];
+            let current = start.clone();
+            
+            while (current.isSameOrBefore(end)) {
+              const dia = current.month() === 11 ? 15 : 30;  // Diciembre es mes 11
+              const fechaPension = current.clone().date(dia).format("YYYY-MM-DD");
+              pensiones.push([
+                matriculaId,
+                pension,
+                null,
+                fechaPension,
+                'Pendiente',
+              ]);
+              current.add(1, 'month').startOf('month');  // Avanza al siguiente mes correctamente
+            }
+            
+
+
+            const insertPensionQuery = `
+              INSERT INTO pension (id_matricula, monto, fecha, mes,estado)
+              VALUES ?
+            `;
+
+            db.query(insertPensionQuery, [pensiones], (err) => {
+              if (err) {
+                console.error('Error al insertar pensiones', err);
+                return res.status(500).send('Matrícula creada, pero error al insertar pensiones');
+              }
+
+              // Si todo fue exitoso
+              res.json({ message: 'Estudiante, apoderado, usuario, matrícula y pensiones creados correctamente', id: estudianteId });
+            });
+
+          });
+        });
+      }
+    );
   });
 };
-
-
-
 exports.getEstudiante = (req, res) => {
   const { id } = req.params;
 

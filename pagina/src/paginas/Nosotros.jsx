@@ -70,7 +70,7 @@ const Nosotros = () => {
             <section className="testimonios">
                 <div className="container">
                     <h2>Testimonios</h2>
-                    <p className='tes-text'>Las voces de nuestros alumnos, padres y egresados reflejan el impacto positivo de nuestro compromiso educativo. Cada testimonio es una muestra de los valores, el esfuerzo y la excelencia que nos caracterizan.</p>
+                    <p className='tes-text'>Las voces de nuestros alumnos, padres y egresados reflejan el impacto increíble de nuestro compromiso educativo. Cada testimonio es una muestra de los valores, el esfuerzo y la excelencia que nos caracterizan.</p>
                     <div className="testimonios-grid">
                         <div className="testimonio-item">
                             <p>"Estudiar aquí ha sido una de las mejores decisiones de mi vida. Gracias a la excelente formación recibida, he logrado mis metas profesionales."</p>
