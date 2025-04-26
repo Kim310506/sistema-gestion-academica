@@ -8,6 +8,8 @@ import Layout from '../src/plantillas/Layout';
 import App from './App';
 import Nosotros from '../src/paginas/Nosotros';
 import Contacto from '../src/paginas/Contacto';
+import Reglamento from '../src/paginas/Reglamento';
+import Sedes from '../src/paginas/Sedes';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -17,6 +19,8 @@ createRoot(document.getElementById('root')).render(
           <Route index element={<App />} />
           <Route path="nosotros" element={<Nosotros />} />
           <Route path="contacto" element={<Contacto />} />
+          <Route path="reglamento" element={<Reglamento />} />
+          <Route path="sedes" element={<Sedes />} />
         </Route>
       </Routes>
     </BrowserRouter>

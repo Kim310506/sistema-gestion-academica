@@ -1,3 +1,5 @@
+/* Contacto.css */
+
 .contacto-page {
     width: 100%;
     min-height: 100%;
@@ -71,7 +73,6 @@
     margin-top: 20px;
 }
 
-
 .iconos-redes a {
     font-size: 55px;
     margin: 10px;
@@ -110,22 +111,19 @@ form label {
     color: #000000;
 }
 
-form input {
-    padding: 8px;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    background-color: #ffffff;
-}
-
+form input,
 form textarea {
     padding: 8px;
     margin-top: 5px;
     border-radius: 5px;
     border: 1px solid #ccc;
     background-color: #ffffff;
+    color: black; /* Color del texto dentro de los inputs y textarea */
+}
+
+form textarea {
     resize: vertical;
-  }
+}
 
 form button {
     margin-top: 20px;

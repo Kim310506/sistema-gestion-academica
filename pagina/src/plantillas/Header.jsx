@@ -16,8 +16,8 @@ const Header = () => {
         <nav className="nav">
           <a href="#">PROPUESTA EDUCATIVA</a>
           <Link to="/nosotros">NOSOTROS</Link>
-          <a href="#">REGLAMENTO INTERNO</a>
-          <a href="#sede">SEDES</a>
+          <Link to="/reglamento">REGLAMENTO INTERNO</Link>
+          <Link to="/sedes">SEDES</Link>
           <Link to="/contacto">CONTÁCTANOS</Link>
           <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">
             <FaUser className="user-icon" />
