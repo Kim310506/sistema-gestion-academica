@@ -31,9 +31,32 @@ const Nosotros = () => {
                             retos del futuro con valores, conocimientos y habilidades.
                         </p>
                     </div>
-
                     <div>
-                        <MissionVision />
+                        <MissionVision /></div>
+
+                    <div className="columnas-mision-vision">
+                        <div className="columna">
+                            <div className="imagen-contenedor">
+                                <img src="/src/assets/mision.png" alt="Misión" />
+                            </div>
+                            <h2>Nuestra misión</h2>
+                            <p>
+                                Formar personas íntegras, críticas y creativas, capaces de transformar positivamente su entorno a través
+                                de una educación centrada en el respeto, la excelencia y la innovación.
+                            </p>
+                        </div>
+
+                        <div className="columna">
+                            <div className="imagen-contenedor">
+                                <img src="/src/assets/vision.png" alt="Visión" />
+                            </div>
+                            <h2>Nuestra visión</h2>
+                            <p>
+                                Ser una institución líder en educación, reconocida por su compromiso con el desarrollo académico,
+                                social y emocional de sus estudiantes.
+                            </p>
+                        </div>
+
                     </div>
 
                 </div>
