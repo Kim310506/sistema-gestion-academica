@@ -19,12 +19,7 @@ const Header = () => {
           <Link to="/propuestaeducativa">PROPUESTA EDUCATIVA</Link>
           <Link to="/nosotros">NOSOTROS</Link>
           <Link to="/Reglamento">REGLAMENTO INTERNO</Link>
-
-          <Link to="/propuesta">PROPUESTA EDUCATIVA</Link>
-          <Link to="/nosotros">NOSOTROS</Link>
-          <Link to="/reglamento">REGLAMENTO INTERNO</Link>
           <Link to="/sedes">SEDES</Link>
-
           <Link to="/contacto">CONTÁCTANOS</Link>
           <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">
             <FaUser className="user-icon" />

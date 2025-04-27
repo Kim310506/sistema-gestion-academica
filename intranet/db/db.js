@@ -3,7 +3,8 @@ const db = mysql.createConnection({
   host: 'localhost',
   user: 'root',
   password: '',
-  database: 'school'
+  database: 'school',
+
 });
 
 module.exports = db;

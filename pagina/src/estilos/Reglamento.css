@@ -3,7 +3,10 @@
 
 
 .reglamento-container {
-    background-color: #f4f4f4;
+  background-image:url('../src/assets/noticiasbg.png');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
     min-height: 100vh;
     padding: 2rem;
   }
@@ -33,6 +36,7 @@
     border-radius: 12px;
     flex-direction: column;
     padding: 2rem 0;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
   }
   
   .tabs-header {
@@ -67,7 +71,7 @@
   }
   
   .tab-content {
-    padding: 2.5rem;
+    padding: 2.5rem 2.5rem 0;
   }
   
   .regulation-section {
@@ -112,7 +116,7 @@
   }
 
   .tab-content {
-    padding: 2.5rem;
+    padding: 2.5rem 2.5rem 0;
     background: #fff;
     border-radius: 0 0 12px 12px;
   }

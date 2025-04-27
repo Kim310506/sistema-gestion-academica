@@ -3,8 +3,8 @@ import React from 'react';
 import { useState } from 'react';
 import '../estilos/Contacto.css';
 import { FaFacebook, FaWhatsapp, FaInstagram } from 'react-icons/fa';
-import { FaMapMarkerAlt } from 'react-icons/fa';
 import { SiTiktok } from 'react-icons/si';
+
 
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 
