@@ -1,10 +1,13 @@
 {
     "name": "gestion-academica",
     "scripts": {
-      "dev": "concurrently \"npm --prefix pagina run dev\" \"npm --prefix intranet run dev\""
+        "dev": "concurrently \"npm --prefix pagina run dev\" \"npm --prefix intranet run dev\""
     },
     "devDependencies": {
-      "concurrently": "^9.1.2"
+        "concurrently": "^9.1.2"
+    },
+    "dependencies": {
+        "framer-motion": "^12.9.2",
+        "styled-jsx": "^5.1.6"
     }
-  }
-  
+}

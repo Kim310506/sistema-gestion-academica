@@ -19,7 +19,7 @@ const MissionVision = () => {
   };
 
   return (
-    <div className="tabs-container">
+    <div className="tabs-cont">
       <div className="tabs-buttons">
         <button 
           onClick={() => setActiveTab('mission')}
@@ -36,7 +36,7 @@ const MissionVision = () => {
         </button>
       </div>
 
-      <div className="tab-content">
+      <div className="tab-cont">
         <div className="text-content">
           <img 
             src={contentTabs[activeTab].image} 

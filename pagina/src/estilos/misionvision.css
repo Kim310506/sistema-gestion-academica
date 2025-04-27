@@ -24,7 +24,7 @@
     color: white;
   }
   
-  .tab-content {
+  .tab-cont {
     position: relative;
     width: 75%;
     box-shadow: rgba(0, 0, 0, 0.2) 0px 18px 50px -10px;
@@ -50,7 +50,7 @@
   }
 
 
-  .tabs-container{
+  .tabs-cont{
     display: flex;
     align-items: center;
     gap: 2rem;

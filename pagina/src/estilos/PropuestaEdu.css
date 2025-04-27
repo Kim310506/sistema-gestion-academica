@@ -1,0 +1,231 @@
+
+
+body{
+    font-family: 'Raleway', sans-serif;
+}
+/* Contenedor principal */
+.propuesta-container {
+    margin: 0 auto;
+  }
+  
+  .hero-section {
+    background: linear-gradient(135deg, #000000be, hsla(0, 0%, 0%, 0.508)), url('../src/assets/vision.png');
+
+    padding: 4rem 2rem;
+    background-position: center top 20%;
+    background-size: cover;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 0%, rgba(255,255,255,0.1) 100%);
+    pointer-events: none;
+  }
+  
+  .hero-text {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  
+  .hero-text h1 {
+    font-family: "Special Gothic Expanded One", sans-serif;
+    font-size: 2.8rem;
+    color: #b7da1c;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.9);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* Niveles Container */
+  .niveles-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .nivel-card {
+    background: #003cba;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 2px solid transparent;
+  }
+  
+  .nivel-card.active {
+    background: #00236d;
+    color: white;
+    transform: translateY(-0.5rem);
+    box-shadow: 0 1rem 2rem rgba(0,0,0,0.15);
+  }
+  
+  .nivel-card.active .nivel-icon {
+    color: white;
+    background: rgba(255,255,255,0.1);
+  }
+  
+  .nivel-card:hover:not(.active) {
+    border-color: var(--accent-color);
+  }
+  
+  .nivel-icon {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    color: #b7da1c;
+    background: rgba(119, 200, 1, 0.1);
+    transition: all 0.3s ease;
+  }
+  
+  .nivel-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  
+  .active-indicator {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    background: white;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .nivel-card.active .active-indicator {
+    opacity: 1;
+  }
+  
+  /* Contenido Educativo */
+  .nivel-content {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2rem;
+  }
+  
+  .nivel-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .nivel-header h2 {
+    font-size: 2.3rem;
+    color: #003cba;
+    margin-bottom: 0.5rem;
+  }
+  
+  .nivel-meta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .nivel-image {
+    border-radius: 1rem;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+  
+  .nivel-image img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    display: block;
+    text-align: center;
+  }
+  
+  .image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(0, 60, 186, 0.1) 0%, rgba(119, 200, 1, 0.1) 100%);
+  }
+  
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  
+  .feature-card {
+    background: #f8f9ff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 60, 186, 0.1);
+  }
+  
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .feature-card h3 {
+    font-size: 1.25rem;
+    color: #003cba;
+    margin-bottom: 1rem;
+  }
+  
+  .feature-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .feature-card li {
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #444;
+  }
+  
+  .bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  
+  @media (max-width: 768px) {
+    .hero-text h1 {
+      font-size: 2rem;
+    }
+    
+    .niveles-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .nivel-image img {
+      height: 250px;
+    }
+  }

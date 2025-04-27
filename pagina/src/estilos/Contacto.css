@@ -138,3 +138,61 @@ form button {
     border-radius: 5px;
     cursor: pointer;
 }
+
+
+
+/*sedes section*/
+
+.sedes{
+    overflow: hidden;
+  }
+  
+  .mapita{
+    position: relative;
+    height:95vh;
+  
+  }
+  
+  .info-map{
+    position: absolute;
+    background:#77c801;
+    border-radius: 20px 20px 0 0;
+    width: 400px;
+    height: 65%;
+    padding: 2rem;
+    left: 12%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    bottom: 0;
+  }
+  
+  .directions{
+    top: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+  }
+  
+  .info-map-text h2{
+    font-family: "Special Gothic Expanded One", sans-serif;
+    font-size: 2.4rem;
+    line-height: 3rem;
+    color: #003cba;
+  }
+  
+  .sede-direction{
+    background-color: transparent;
+    color: #000000;
+    font-family: 'Raleway', sans-serif;
+    transition: background 0.4s ease-in-out;
+    border: 1px solid;
+  }
+  
+  .sede-direction:hover{
+    background-color: #ff5517;
+    color: #ebebeb;
+    border: 1px solid;
+  }

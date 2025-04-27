@@ -1,9 +1,28 @@
 import React from 'react';
+import { useState } from 'react';
 import '../estilos/Contacto.css';
 import { FaFacebook, FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import { FaMapMarkerAlt } from 'react-icons/fa';
 import { SiTiktok } from 'react-icons/si';
 
 const Contacto = () => {
+    const ubicaciones = {
+        sede1: {
+          
+          direccion: "  Uchupata Mz K - 3 Lt11, Los Olivos 15306",
+          src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62448.18088528437!2d-77.1594518513672!3d-11.973718899999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105cfc71b28bb01%3A0xe4642a16a3b508fb!2sIEP%20University%20School%20Los%20Olivos%20-%20Inicial%2C%20Primaria%20y%20Secundaria!5e0!3m2!1ses!2spe!4v1745204250249!5m2!1ses!2spe", // tu URL real
+        },
+        sede2: {
+          
+          direccion: "  Av. Camino Real Mz. Q Lt. 12 y 13 Prog. Viv. Santa Rosa, Carabayllo",
+          src: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62470.7246565312!2d-77.10314535136717!3d-11.87579489999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105d1ca03917435%3A0x172d09eeb6f5b00d!2sIEP%20University%20School%20Carabayllo%20-%20Nivel%20Primaria%20y%20Secundaria!5e0!3m2!1ses!2spe!4v1745204280529!5m2!1ses!2spe", // tu URL real
+        },
+      };
+      
+      const [sedeActiva, setSedeActiva] = useState("sede1");
+
+
+
     return (
         <div className="contacto-page">
             <section className="contacto-hero">
@@ -53,17 +72,44 @@ const Contacto = () => {
                 </div>
             </section>
 
-            <section className="mapa-contacto">
-                <iframe
-                    title="Ubicación del Colegio Nuestra Señora de Guadalupe"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.933447372872!2d-77.042754!3d-12.056098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8c9f1b7b7b7%3A0x1a2b3c4d5e6f7g8h!2sColegio%20Nuestra%20Se%C3%B1ora%20de%20Guadalupe!5e0!3m2!1ses-419!2spe!4v1610000000000!5m2!1ses-419!2spe"
-                    width="100%"
-                    height="400"
-                    style={{ border: 0, borderRadius: '10px' }}
-                    allowFullScreen=""
-                    loading="lazy"
-                ></iframe>
-            </section>
+
+            <section className='sedes' id='sede'>
+                      <div className="mapita">
+                        <iframe 
+                          title="Mapa del colegio"
+                          src={ubicaciones[sedeActiva].src}
+                          width="100%"
+                          height="100%"
+                          style={{ border: 0 }}
+                          allowFullScreen
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                        <div className='info-map'>
+                          <div className='info-map-text'>
+                            <h2>Estamos cerca de ti con nuestras dos sedes</h2>
+                          </div>
+            
+                          <div className="directions">
+                            {Object.entries(ubicaciones).map(([key, value]) => (
+                              <button
+                          
+                                key={key}
+                                onClick={() => setSedeActiva(key)}
+                                className="sede-direction"
+                              >
+                                <FaMapMarkerAlt className="text-blue-600 mt-1" />
+                                {value.nombre}
+                                <span className="text-xs text-gray-600">{value.direccion}</span>
+                              </button>
+                            ))}
+                          </div>
+            
+                        </div>
+                        
+                      </div>
+                    </section>
+
 
         </div>
     );

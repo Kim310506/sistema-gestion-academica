@@ -14,10 +14,10 @@ const Header = () => {
           </Link>
         </div>
         <nav className="nav">
-          <a href="#">PROPUESTA EDUCATIVA</a>
+        <Link to="/">INICIO</Link>
+          <Link to="/propuestaeducativa">PROPUESTA EDUCATIVA</Link>
           <Link to="/nosotros">NOSOTROS</Link>
-          <a href="#">REGLAMENTO INTERNO</a>
-          <a href="/#sede">SEDES</a>
+          <Link to="/Reglamento">REGLAMENTO INTERNO</Link>
           <Link to="/contacto">CONTÁCTANOS</Link>
           <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer">
             <FaUser className="user-icon" />
