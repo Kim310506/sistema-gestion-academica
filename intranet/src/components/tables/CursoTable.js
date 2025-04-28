@@ -79,7 +79,7 @@ export default function CursoTable() {
             Crear Curso
           </CButton>
           <CTable hover responsive bordered align="middle">
-            <CTableHead color="light">
+            <CTableHead color="success">
               <CTableRow>
                 <CTableHeaderCell scope="col">ID</CTableHeaderCell>
                 <CTableHeaderCell scope="col">Curso</CTableHeaderCell>

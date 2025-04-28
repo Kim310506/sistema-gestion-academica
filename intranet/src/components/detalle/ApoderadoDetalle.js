@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import CIcon from '@coreui/icons-react';
+import { cilPen, cilTrash } from '@coreui/icons'; 
 import {
   CCard,
   CCardBody,
@@ -199,7 +201,7 @@ export default function ApoderadoDetalle() {
           className="mb-3"
         />
         <CTable hover responsive bordered>
-          <CTableHead color="warning">
+          <CTableHead color="success">
             <CTableRow>
               <CTableHeaderCell>Nombre</CTableHeaderCell>
               <CTableHeaderCell>DNI</CTableHeaderCell>
@@ -223,11 +225,11 @@ export default function ApoderadoDetalle() {
                    apoderado.parentezco.charAt(0).toUpperCase() + apoderado.parentezco.slice(1).toLowerCase()}
                 </CTableDataCell>
                 <CTableDataCell>
-                  <CButton color="warning" onClick={() => handleEdit(apoderado.id)}>
-                    Editar
+                  <CButton color="warning" size="sm" className="ms-2"onClick={() => handleEdit(apoderado.id)}>
+                  <CIcon icon={cilPen} />
                   </CButton>
-                  <CButton color="danger" onClick={() => handleDelete(apoderado.id)}>
-                    Eliminar
+                  <CButton color="danger" size="sm" className="ms-2"onClick={() => handleDelete(apoderado.id)}>
+                  <CIcon icon={cilTrash} />
                   </CButton>
                 </CTableDataCell>
               </CTableRow>

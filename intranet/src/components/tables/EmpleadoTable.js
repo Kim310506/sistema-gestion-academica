@@ -146,7 +146,7 @@ export default function EmpleadoTable({ onSelectEmpleado }) {
           </div>
 
           <CTable hover responsive bordered align="middle">
-            <CTableHead color="warning">
+            <CTableHead color="success">
               <CTableRow>
                 <CTableHeaderCell scope="col" style={{ display: "none" }}>ID</CTableHeaderCell>
                 <CTableHeaderCell scope="col">Nombres</CTableHeaderCell>

@@ -18,6 +18,9 @@ const Login = React.lazy(() => import('./views/pages/login/Login'))
 const RegistroEmpleados = React.lazy(() => import('./views/datos/Registrar-empleados'))
 const Pension = React.lazy(() => import('./views/pagos/Pension'))
 const Nota = React.lazy(() => import('./views/calificaciones/Notas'))
+const Horario = React.lazy(() => import('./views/institucional/Horarios'))
+const Noticia = React.lazy(() => import('./views/social/Noticias'))
+const Asistencia = React.lazy(() => import('./views/calificaciones/Asistencias'))
 
 const routes = [
   { path: '/', exact: true, name: 'Home' },
@@ -35,6 +38,9 @@ const routes = [
   { path: '/datos/registrar_empleados', name: 'Registro Empleados', element:RegistroEmpleados},
   { path: '/pagos/pension', name: 'Pensión', element:Pension},
   { path: '/calificaciones/notas', name: 'Notas', element:Nota},
+  { path: '/institucional/horarios', name: 'Horarios', element:Horario},
+  { path: '/social/noticias', name: 'Noticias', element:Noticia},
+  { path: '/calificaciones/asistencias', name: 'Asistencia', element:Asistencia},
 ]
 
 export default routes

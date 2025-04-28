@@ -1,156 +1,360 @@
 import React, { useState, useEffect } from "react";
+import { CIcon } from '@coreui/icons-react';
+import { cilSave, cilPencil } from '@coreui/icons';
+import {
+  CCard,
+  CCardBody,
+  CCardHeader,
+  CCol,
+  CRow,
+  CTable,
+  CTableBody,
+  CTableDataCell,
+  CTableHead,
+  CTableHeaderCell,
+  CTableRow,
+  CButton,
+  CFormInput,
+  CFormSelect,
+} from "@coreui/react";
 
 export default function GradosCursos() {
-  const [grados, setGrados] = useState([]); // Estado para almacenar los grados
-  const [cursos, setCursos] = useState([]); // Estado para almacenar los cursos
-  const [gradoSeleccionado, setGradoSeleccionado] = useState(null); // Grado seleccionado
-  const [cursoSeleccionado, setCursoSeleccionado] = useState(null); // Curso seleccionado para ver notas
+  const [grados, setGrados] = useState([]);
+  const [cursos, setCursos] = useState([]);
+  const [gradoSeleccionado, setGradoSeleccionado] = useState(null);
+  const [cursoSeleccionado, setCursoSeleccionado] = useState(null);
+  const [notas, setNotas] = useState([]);
+  const [isEditing, setIsEditing] = useState(false); // Estado para habilitar/deshabilitar la edición
+  const [bimestreSeleccionado, setBimestreSeleccionado] = useState("1"); // Estado para el bimestre
 
-  // Fetch para obtener los grados desde la API
   useEffect(() => {
     fetch("http://localhost:3001/api/grados")
       .then((res) => res.json())
-      .then((data) => setGrados(data)) // Guardamos los grados en el estado
+      .then((data) => setGrados(data))
       .catch((err) => console.error("Error al obtener grados:", err));
   }, []);
 
-  // Función para cargar los cursos de un grado
   const fetchCursos = (idGrado) => {
     if (idGrado) {
       fetch(`http://localhost:3001/api/grados/${idGrado}/cursos`)
         .then((res) => res.json())
-        .then((data) => setCursos(data)) // Guardamos los cursos en el estado
+        .then((data) => setCursos(data))
         .catch((err) => console.error("Error al cargar cursos:", err));
     }
   };
 
-  // Maneja el clic en un grado
-  const handleGradoClick = (idGrado) => {
-    setGradoSeleccionado(idGrado); // Actualiza el grado seleccionado
-    fetchCursos(idGrado); // Carga los cursos del grado seleccionado
-  };
-
-  // Obtener las notas para el curso seleccionado
-  const obtenerNotas = () => {
-    if (cursoSeleccionado) {
-      fetch(`http://localhost:3001/api/notas/${cursoSeleccionado}`)
+  const obtenerNotas = (idGrado, idCurso, bimestre) => {
+    if (idGrado && idCurso) {
+      fetch(`http://localhost:3001/api/notas/${idGrado}/${idCurso}?bimestre=${bimestre}`)
         .then((res) => res.json())
-        .then((data) => console.log(data)) // Aquí solo lo mostramos por consola, puedes renderizarlo
+        .then((data) => {
+          const notasClonadas = data.map((nota) => {
+            if (!nota.id) {
+              console.error('Nota sin ID:', nota); // O algún manejo de error
+            }
+            return {
+              ...nota,
+              PC1: nota.PC1 ?? "",
+              PC2: nota.PC2 ?? "",
+              PC3: nota.PC3 ?? "",
+              PC4: nota.PC4 ?? "",
+              EM1: nota.EM1 ?? "",
+              EM2: nota.EM2 ?? "",
+              EB: nota.EB ?? "",
+              promedio: calcularPromedio(nota),
+            };
+          });
+          setNotas(notasClonadas);
+        })
         .catch((err) => console.error("Error al obtener notas:", err));
     }
   };
 
+  const handleGradoChange = (event) => {
+    const idGrado = event.target.value;
+    setGradoSeleccionado(idGrado);
+    setCursoSeleccionado(null);
+    setNotas([]);
+    fetchCursos(idGrado);
+  };
+
+  const handleCursoChange = (event) => {
+    const idCurso = event.target.value;
+    setCursoSeleccionado(idCurso);
+    obtenerNotas(gradoSeleccionado, idCurso, bimestreSeleccionado);
+  };
+
+  const handleBimestreChange = (event) => {
+    const bimestre = event.target.value;
+    setBimestreSeleccionado(bimestre);
+    if (gradoSeleccionado && cursoSeleccionado) {
+      obtenerNotas(gradoSeleccionado, cursoSeleccionado, bimestre);
+    }
+  };
+
+  const handleNotaChange = (id, campo, valor) => {
+    const updatedNotas = notas.map((nota) => {
+      if (nota.id === id) {
+        const updatedNota = {
+          ...nota,
+          [campo]: valor,
+          promedio: calcularPromedio({ ...nota, [campo]: valor }), // Recalculamos el promedio para ese estudiante
+        };
+        
+        return updatedNota;
+      }
+      return nota;
+    });
+  
+    setNotas(updatedNotas); // Actualizamos el estado con la nueva lista de notas
+  };
+
+  const calcularPromedio = (nota) => {
+    const notasArray = [
+      parseFloat(nota.PC1) || 0,
+      parseFloat(nota.PC2) || 0,
+      parseFloat(nota.PC3) || 0,
+      parseFloat(nota.PC4) || 0,
+      parseFloat(nota.EM1) || 0,
+      parseFloat(nota.EM2) || 0,
+      parseFloat(nota.EB) || 0,
+    ];
+    const suma = notasArray.reduce((acc, curr) => acc + curr, 0);
+    return (suma / notasArray.length).toFixed(2); // Calculamos el promedio
+  };
+
+  const handleEditClick = () => {
+    if (isEditing) {
+      // Enviar todas las notas modificadas a la API
+      notas.forEach((nota) => {
+        actualizarNota(nota.id, nota);
+      });
+    }
+    setIsEditing(!isEditing); // Cambiar el estado de edición
+  };
+
+  const actualizarNota = (id, notaActualizada) => {
+    const url = `http://localhost:3001/api/notas/${id}`; // Asegúrate de que esta URL sea válida
+
+    fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(notaActualizada),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("Nota actualizada:", data); // Verificar la respuesta
+      })
+      .catch((err) => console.error("Error al actualizar la nota:", err));
+  };
+
   return (
-    <div style={{ display: "flex" }}>
-      {/* Columna de Grados */}
-      <div
-        style={{
-          width: "200px",
-          borderRight: "1px solid #ccc",
-          padding: "10px",
-        }}
-      >
-        <h5>Grados</h5>
-        {grados.length > 0 ? (
-          grados.map((grado) => (
-            <button
-              key={grado.id}
-              onClick={() => handleGradoClick(grado.id)} // Cargar cursos al seleccionar un grado
-              style={{
-                display: "block",
-                width: "100%",
-                marginBottom: "5px",
-                backgroundColor:
-                  gradoSeleccionado === grado.id ? "#007bff" : "#f8f9fa",
-                color: gradoSeleccionado === grado.id ? "white" : "black",
-                border: "1px solid #ccc",
-                padding: "8px",
-                borderRadius: "5px",
-                cursor: "pointer",
-              }}
-            >
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif", backgroundColor: "#f9f9f9", borderRadius: "8px" }}>
+      <div style={{ marginBottom: "20px", backgroundColor: "#fff", padding: "15px", borderRadius: "8px", boxShadow: "0 2px 5px rgba(0, 0, 0, 0.1)" }}>
+        <label htmlFor="gradoSelect" style={{ fontWeight: "bold" }}>Seleccione un Grado:</label>
+        <select
+          id="gradoSelect"
+          value={gradoSeleccionado || ""}
+          onChange={handleGradoChange}
+          style={{ marginLeft: "10px", padding: "10px", fontSize: "14px", borderRadius: "5px", border: "1px solid #ddd" }}
+        >
+          <option value="">Seleccione...</option>
+          {grados.map((grado) => (
+            <option key={grado.id} value={grado.id}>
               {grado.grado}
-            </button>
-          ))
-        ) : (
-          <p>Cargando grados...</p>
-        )}
-      </div>
+            </option>
+          ))}
+        </select>
 
-      {/* Columna de Cursos */}
-      <div style={{ flex: 1, padding: "10px" }}>
-        <h5>Cursos</h5>
-        {gradoSeleccionado ? (
-          cursos.length > 0 ? (
-            <ul>
+        {gradoSeleccionado && (
+          <>
+            <label htmlFor="cursoSelect" style={{ marginLeft: "20px", fontWeight: "bold" }}>
+              Seleccione un Curso:
+            </label>
+            <select
+              id="cursoSelect"
+              value={cursoSeleccionado || ""}
+              onChange={handleCursoChange}
+              style={{ marginLeft: "10px", padding: "10px", fontSize: "14px", borderRadius: "5px", border: "1px solid #ddd" }}
+            >
+              <option value="">Seleccione...</option>
               {cursos.map((curso) => (
-                <li
-                  key={curso.id}
-                  style={{ cursor: "pointer", marginBottom: "10px" }}
-                  onClick={() => {
-                    setCursoSeleccionado(curso.id); // Establecer el curso seleccionado
-                    obtenerNotas(); // Llamar a la función para obtener las notas
-                  }}
-                >
-                  {curso.nombre}
-                </li>
+                <option key={curso.id_curso} value={curso.id_curso}>
+                  {curso.curso}
+                </option>
               ))}
-            </ul>
-          ) : (
-            <p>No hay cursos disponibles para este grado.</p>
-          )
-        ) : (
-          <p>Selecciona un grado para ver sus cursos.</p>
-        )}
+            </select>
 
-        {/* Mostrar la tabla de notas cuando un curso es seleccionado */}
-        {cursoSeleccionado && (
-          <div style={{ marginTop: "20px" }}>
-            <h5>Notas del Curso</h5>
-            {/* Aquí puedes renderizar la tabla de notas, por ejemplo: */}
-            <table>
-              <thead>
-                <tr>
-                  <th>Estudiante</th>
-                  <th>PC1</th>
-                  <th>PC2</th>
-                  <th>PC3</th>
-                  <th>PC4</th>
-                  <th>EM I</th>
-                  <th>EM II</th>
-                  <th>EB</th>
-                  <th>Promedio</th>
-                </tr>
-              </thead>
-              <tbody>
-                {/* Aquí deberías mapear las notas obtenidas desde la API */}
-                <tr>
-                  <td>Juan Pérez</td>
-                  <td>15</td>
-                  <td>18</td>
-                  <td>20</td>
-                  <td>19</td>
-                  <td>17</td>
-                  <td>18</td>
-                  <td>16</td>
-                  <td>18</td>
-                </tr>
-                <tr>
-                  <td>Ana García</td>
-                  <td>12</td>
-                  <td>14</td>
-                  <td>16</td>
-                  <td>15</td>
-                  <td>17</td>
-                  <td>16</td>
-                  <td>15</td>
-                  <td>16</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <label htmlFor="bimestreSelect" style={{ marginLeft: "20px", fontWeight: "bold" }}>
+              Seleccione un Bimestre:
+            </label>
+            <select
+              id="bimestreSelect"
+              value={bimestreSeleccionado}
+              onChange={handleBimestreChange}
+              style={{ marginLeft: "10px", padding: "10px", fontSize: "14px", borderRadius: "5px", border: "1px solid #ddd" }}
+            >
+              <option value="1">Bimestre I</option>
+              <option value="2">Bimestre II</option>
+              <option value="3">Bimestre III</option>
+              <option value="4">Bimestre IV</option>
+            </select>
+          </>
         )}
       </div>
+
+      {cursoSeleccionado && (
+        <div>
+          <CButton
+            color="primary"
+            onClick={handleEditClick}
+            style={{
+              marginBottom: "10px",
+              fontSize: "16px",
+              padding: "10px 20px",
+              borderRadius: "5px",
+              transition: "all 0.3s",
+            }}
+            className={isEditing ? "btn-success" : "btn-warning"}
+          >
+            <CIcon icon={isEditing ? cilSave : cilPencil} style={{ marginRight: "8px" }} />
+            {isEditing ? "Guardar" : "Editar"}
+          </CButton>
+
+          <h5 style={{ fontWeight: "bold", marginBottom: "15px" }}>Notas del Curso - Bimestre {bimestreSeleccionado}</h5>
+          <CTable bordered hover responsive>
+            <CTableHead color="success">
+              <CTableRow>
+                <CTableHeaderCell>Estudiante</CTableHeaderCell>
+                <CTableHeaderCell>PC1</CTableHeaderCell>
+                <CTableHeaderCell>PC2</CTableHeaderCell>
+                <CTableHeaderCell>PC3</CTableHeaderCell>
+                <CTableHeaderCell>PC4</CTableHeaderCell>
+                <CTableHeaderCell>EM I</CTableHeaderCell>
+                <CTableHeaderCell>EM II</CTableHeaderCell>
+                <CTableHeaderCell>EB</CTableHeaderCell>
+                <CTableHeaderCell>Promedio</CTableHeaderCell>
+              </CTableRow>
+            </CTableHead>
+            <CTableBody>
+              {notas.length > 0 ? (
+                notas.map((nota) => (
+                  <CTableRow key={nota.id}>
+                    <CTableDataCell>{nota.estudiante}</CTableDataCell>
+
+                    <CTableDataCell>
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          value={nota.PC1}
+                          onChange={(e) =>
+                            handleNotaChange(nota.id, "PC1", e.target.value)
+                          }
+                          style={{ padding: "5px", fontSize: "14px", borderRadius: "5px", width: "80px" }}
+                        />
+                      ) : (
+                        <span>{nota.PC1}</span>
+                      )}
+                    </CTableDataCell>
+
+                    <CTableDataCell>
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          value={nota.PC2}
+                          onChange={(e) =>
+                            handleNotaChange(nota.id, "PC2", e.target.value)
+                          }
+                        />
+                      ) : (
+                        <span>{nota.PC2}</span>
+                      )}
+                    </CTableDataCell>
+
+                    <CTableDataCell>
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          value={nota.PC3}
+                          onChange={(e) =>
+                            handleNotaChange(nota.id, "PC3", e.target.value)
+                          }
+                        />
+                      ) : (
+                        <span>{nota.PC3}</span>
+                      )}
+                    </CTableDataCell>
+
+                    <CTableDataCell>
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          value={nota.PC4}
+                          onChange={(e) =>
+                            handleNotaChange(nota.id, "PC4", e.target.value)
+                          }
+                        />
+                      ) : (
+                        <span>{nota.PC4}</span>
+                      )}
+                    </CTableDataCell>
+
+                    <CTableDataCell>
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          value={nota.EM1}
+                          onChange={(e) =>
+                            handleNotaChange(nota.id, "EM1", e.target.value)
+                          }
+                        />
+                      ) : (
+                        <span>{nota.EM1}</span>
+                      )}
+                    </CTableDataCell>
+
+                    <CTableDataCell>
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          value={nota.EM2}
+                          onChange={(e) =>
+                            handleNotaChange(nota.id, "EM2", e.target.value)
+                          }
+                        />
+                      ) : (
+                        <span>{nota.EM2}</span>
+                      )}
+                    </CTableDataCell>
+
+                    <CTableDataCell>
+                      {isEditing ? (
+                        <input
+                          type="number"
+                          value={nota.EB}
+                          onChange={(e) =>
+                            handleNotaChange(nota.id, "EB", e.target.value)
+                          }
+                        />
+                      ) : (
+                        <span>{nota.EB}</span>
+                      )}
+                    </CTableDataCell>
+
+                    <CTableDataCell>{nota.promedio}</CTableDataCell>
+                  </CTableRow>
+                ))
+              ) : (
+                <CTableRow>
+                  <CTableDataCell colSpan={9}>No se encontraron notas</CTableDataCell>
+                </CTableRow>
+              )}
+            </CTableBody>
+          </CTable>
+        </div>
+      )}
     </div>
   );
 }

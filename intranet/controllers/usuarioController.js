@@ -33,13 +33,18 @@ exports.login = (req, res) => {
         return res.status(401).send("Contraseña incorrecta");
       }
 
-      // Generar un token JWT
+      // Generar un token JWT que incluye el cargo del usuario
       const token = jwt.sign(
-        { id: user.id, username: user.username },
+        {
+          id: user.id,
+          username: user.username,
+          cargo: user.cargo // Aquí agregamos el cargo
+        },
         process.env.JWT_SECRET_KEY,  // Asegúrate de definir esto en tu archivo .env
         { expiresIn: "1h" }  // El token expirará en 1 hora
       );
 
+      // Responder con el token y el mensaje
       res.json({ message: "Inicio de sesión exitoso", token });
     });
   });
@@ -66,5 +71,22 @@ exports.register = (req, res) => {
 
       res.json({ message: "Usuario registrado correctamente" });
     });
+  });
+};
+
+// Obtener todos los usuarios
+exports.getUsuarios = (req, res) => {
+  db.query('SELECT * FROM usuario', (err, rows) => {
+    if (err) {
+      console.error('Error al obtener usuarios:', err);
+      return res.status(500).send('Error al obtener usuarios');
+    }
+
+    if (rows.length === 0) {
+      return res.status(404).send('No se encontraron usuarios');
+    }
+
+    // Enviar los usuarios en formato JSON
+    res.json(rows);
   });
 };

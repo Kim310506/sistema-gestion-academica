@@ -7,6 +7,8 @@
         "concurrently": "^9.1.2"
     },
     "dependencies": {
+        "@babel/core": "^7.26.10",
+        "browserslist": "^4.24.4",
         "framer-motion": "^12.9.2",
         "styled-jsx": "^5.1.6"
     }

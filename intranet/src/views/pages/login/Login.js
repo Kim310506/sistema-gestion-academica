@@ -21,6 +21,7 @@ import { cilLockLocked, cilUser } from '@coreui/icons'
 const Login = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  
   const navigate = useNavigate() // Usar useNavigate para redireccionar
 
   const handleLogin = async (e) => {
@@ -32,9 +33,11 @@ const Login = () => {
       })
       console.log('Respuesta del servidor:', response.data)
 
-      // Si la respuesta es exitosa, almacenamos el token
+      // Si la respuesta es exitosa, almacenamos el token y el rol
       localStorage.setItem('token', response.data.token)  // Guardar token en localStorage
       localStorage.setItem('username', username)
+      localStorage.setItem('role', response.data.role)  // Guardar el rol recibido del servidor
+
       // Redirigir a la página deseada (ej. dashboard)
       navigate("/dashboard")
 
@@ -80,10 +83,9 @@ const Login = () => {
                     </CInputGroup>
                     <CRow>
                       <CCol xs={6}>
-                      <CButton type="submit" style={{ backgroundColor: '#74C805', borderColor: '#74C805' }} className="px-4 text-white">
-                        Login
-                      </CButton>
-
+                        <CButton type="submit" style={{ backgroundColor: '#74C805', borderColor: '#74C805' }} className="px-4 text-white">
+                          Login
+                        </CButton>
                       </CCol>
                       <CCol xs={6} className="text-right">
                         <CButton color="link" className="px-0">
@@ -95,19 +97,17 @@ const Login = () => {
                 </CCardBody>
               </CCard>
               <CCard
-  style={{
-    width: '44%',
-    backgroundImage: `url(${miImagen})`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    color: 'white',
-    padding: 0,
-  }}
->
-  <CCardBody className="text-center">
-  </CCardBody>
-</CCard>
-
+                style={{
+                  width: '44%',
+                  backgroundImage: `url(${miImagen})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  color: 'white',
+                  padding: 0,
+                }}
+              >
+                <CCardBody className="text-center"></CCardBody>
+              </CCard>
             </CCardGroup>
           </CCol>
         </CRow>

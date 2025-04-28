@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import CIcon from '@coreui/icons-react';
+import { cilPen, cilTrash } from '@coreui/icons'; 
 import {
   CCard,
   CCardBody,
@@ -69,11 +71,11 @@ const [nuevoCurso, setNuevoCurso] = useState({
   const RowActions = ({ onEdit, onDelete }) => {
     return (
       <div>
-        <CButton color="warning" onClick={onEdit} className="me-2">
-          Editar
+        <CButton color="warning" size="sm" className="me-2"onClick={onEdit}>
+        <CIcon icon={cilPen} />
         </CButton>
-        <CButton color="danger" onClick={onDelete}>
-          Eliminar
+        <CButton color="danger" size="sm" className="me-2" onClick={onDelete}>
+          <CIcon icon={cilTrash} />
         </CButton>
       </div>
     );
@@ -188,13 +190,13 @@ const [nuevoCurso, setNuevoCurso] = useState({
                 value={busqueda}
                 onChange={handleBusquedaChange}
               />
-              <CButton color="danger" onClick={() => setModalVisible(true)}>
+              <CButton color="primary" onClick={() => setModalVisible(true)}>
                 + Nuevo Registro
               </CButton>
             </div>
 
             <CTable hover responsive bordered align="middle">
-              <CTableHead color="warning">
+              <CTableHead color="success">
                 <CTableRow>
                   <CTableHeaderCell>ID</CTableHeaderCell>
                   <CTableHeaderCell>Grado</CTableHeaderCell>
@@ -229,22 +231,26 @@ const [nuevoCurso, setNuevoCurso] = useState({
                     <CTableDataCell>{grado.vacantes_restantes}</CTableDataCell>
                     <CTableDataCell>{grado.nivel}</CTableDataCell>
                     <CTableDataCell>
-                      <RowActions 
-                        onEdit={() => handleEdit(grado.id)} 
-                        onDelete={() => handleDelete(grado.id)} 
-                      />
- <CButton
-          color="success"
-          onClick={(e) => {
-            e.stopPropagation(); // Evita que se dispare el onClick del row
-            setGradoParaCurso(grado.id); // Guarda el ID del grado seleccionado
-            setModalCursoVisible(true);  // Muestra el modal para añadir curso
-          }}
-        >
-          + Añadir Curso
-        </CButton>
-
+                      <div className="d-flex align-items-center">
+                        <RowActions 
+                          onEdit={() => handleEdit(grado.id)} 
+                          onDelete={() => handleDelete(grado.id)} 
+                        />
+                        <CButton
+                          color="success"
+                          size="sm"
+                          onClick={(e) => {
+                            e.stopPropagation(); // Evita que se dispare el onClick del row
+                            setGradoParaCurso(grado.id); // Guarda el ID del grado seleccionado
+                            setModalCursoVisible(true);  // Muestra el modal para añadir curso
+                          }}
+                          className="ms-2"  // Un pequeño margen a la izquierda
+                        >
+                          + 
+                        </CButton>
+                      </div>
                     </CTableDataCell>
+
                   </CTableRow>
                 ))}
               </CTableBody>

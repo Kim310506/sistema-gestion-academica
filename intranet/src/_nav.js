@@ -1,18 +1,12 @@
 import React from 'react'
 import CIcon from '@coreui/icons-react'
 import {
-  cilBell,
-  cilCalculator,
-  cilChartPie,
-  cilCursor,
-  cilDescription,
   cilDrop,
-  cilExternalLink,
+  cilWallet,
   cilNotes,
   cilPencil,
   cilPuzzle,
   cilSpeedometer,
-  cilStar,
 } from '@coreui/icons'
 import { CNavGroup, CNavItem, CNavTitle } from '@coreui/react'
 
@@ -36,12 +30,6 @@ const _nav = [
     name: 'Noticias',
     to: '/social/noticias',
     icon: <CIcon icon={cilDrop} customClassName="nav-icon" />,
-  },
-  {
-    component: CNavItem,
-    name: 'Agenda Escolar',
-    to: '/social/agenda',
-    icon: <CIcon icon={cilPencil} customClassName="nav-icon" />,
   },
   {
     component: CNavTitle,
@@ -78,7 +66,7 @@ const _nav = [
   {
     component: CNavGroup,
     name: 'Matrícula',
-    icon: <CIcon icon={cilPencil} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilWallet} customClassName="nav-icon" />,
     items: [
       {
         component: CNavItem,
@@ -96,7 +84,7 @@ const _nav = [
     component: CNavItem,
     name: 'Pensión',
     to: '/pagos/pension',
-    icon: <CIcon icon={cilPencil} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilWallet} customClassName="nav-icon" />,
   },
   {
     component: CNavTitle,
@@ -106,13 +94,13 @@ const _nav = [
     component: CNavItem,
     name: 'Notas',
     to: '/calificaciones/notas',
-    icon: <CIcon icon={cilPencil} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilNotes} customClassName="nav-icon" />,
   },
   {
     component: CNavItem,
     name: 'Asistencias',
     to: '/calificaciones/asistencias',
-    icon: <CIcon icon={cilPencil} customClassName="nav-icon" />,
+    icon: <CIcon icon={cilNotes} customClassName="nav-icon" />,
   },
   {
     component: CNavTitle,

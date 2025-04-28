@@ -32,12 +32,13 @@ exports.getCursosPorGrado = (req, res) => {
   
     const query = `
       SELECT 
-        c.nombre AS curso,
-        CONCAT(e.nombres, ' ', e.apellidos) AS docente
-      FROM grados_curso gc
-      JOIN cursos c ON gc.id_curso = c.id
-      JOIN empleado e ON gc.id_empleado = e.id
-      WHERE gc.id_grado = ?
+  c.id AS id_curso,  -- Asegúrate de incluir el id del curso
+  c.nombre AS curso,
+  CONCAT(e.nombres, ' ', e.apellidos) AS docente
+FROM grados_curso gc
+JOIN cursos c ON gc.id_curso = c.id
+JOIN empleado e ON gc.id_empleado = e.id
+WHERE gc.id_grado = ?
     `;
   
     db.query(query, [id], (err, results) => {
@@ -81,9 +82,9 @@ exports.getCursosPorGrado = (req, res) => {
   };
   
 
-  // Método para agregar un curso a un grado
+// Método para agregar un curso a un grado
 exports.agregarCursoAGrado = (req, res) => {
-  const { grado, cursoId, docenteId } = req.body; // Asegúrate de que estos datos sean enviados correctamente
+  const { grado, cursoId, docenteId } = req.body; 
   console.log("Datos recibidos:", req.body);
 
   const query = `
@@ -96,6 +97,60 @@ exports.agregarCursoAGrado = (req, res) => {
       console.error("Error al agregar curso al grado:", err);
       return res.status(500).json({ error: "Error al agregar curso" });
     }
-    res.status(200).json({ message: "Curso agregado exitosamente" });
+
+    const gradosCursoId = result.insertId; // ID de grados_curso
+
+    const buscarEstudiantes = `
+      SELECT id_estudiante FROM matricula WHERE id_grado = ?
+    `;
+
+    db.query(buscarEstudiantes, [grado], (errEstudiantes, estudiantes) => {
+      if (errEstudiantes) {
+        console.error("Error al buscar estudiantes:", errEstudiantes);
+        return res.status(500).json({ error: "Error al buscar estudiantes" });
+      }
+
+      if (estudiantes.length === 0) {
+        return res.status(200).json({ message: "Curso agregado, pero no hay estudiantes matriculados" });
+      }
+
+      // Ahora generamos las notas por estudiante para cada bimestre
+      const bimestres = ['1', '2', '3', '4'];
+
+      // Valores de notas por cada estudiante
+      const valoresNotas = [];
+
+      estudiantes.forEach(est => {
+        bimestres.forEach(bimestre => {
+          // Notas predeterminadas por bimestre, por ahora asignadas a null
+          valoresNotas.push([
+            gradosCursoId, // id_grados_curso
+            est.id_estudiante, // id_estudiante
+            bimestre, // bimestre
+            null, // PC1
+            null, // PC2
+            null, // PC3
+            null, // PC4
+            null, // EM1
+            null, // EM2
+            null  // EB
+          ]);
+        });
+      });
+
+      const insertarNotas = `
+        INSERT INTO notas (id_grados_curso, id_estudiante, bimestre, PC1, PC2, PC3, PC4, EM1, EM2, EB)
+        VALUES ?
+      `;
+
+      db.query(insertarNotas, [valoresNotas], (errNotas) => {
+        if (errNotas) {
+          console.error("Error al insertar notas:", errNotas);
+          return res.status(500).json({ error: "Error al crear notas para estudiantes" });
+        }
+
+        res.status(200).json({ message: "Curso y notas agregados exitosamente" });
+      });
+    });
   });
 };

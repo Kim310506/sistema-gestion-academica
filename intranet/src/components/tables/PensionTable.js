@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { CCard, CCardBody, CCardHeader, CCol, CTable, CTableBody, CTableDataCell, CTableHead, CTableHeaderCell, CTableRow, CFormInput, CButton } from "@coreui/react";
 import axios from 'axios';  // Asegúrate de importar axios
-
+import CIcon from '@coreui/icons-react';
+import { cilPen, cilTrash } from '@coreui/icons'; 
 export default function PensionTable() {
   const [pensiones, setPensiones] = useState([]);
   const [busqueda, setBusqueda] = useState("");
@@ -114,7 +115,7 @@ export default function PensionTable() {
           </div>
 
           <CTable hover responsive bordered align="middle">
-            <CTableHead color="warning">
+            <CTableHead color="success">
               <CTableRow>
                 <CTableHeaderCell scope="col"></CTableHeaderCell>
                 <CTableHeaderCell scope="col" style={{ display: "none" }}>ID</CTableHeaderCell>
@@ -150,7 +151,7 @@ export default function PensionTable() {
                   <CTableDataCell>{pension.estado}</CTableDataCell>
                   <CTableDataCell>
                      <CButton
-                        color="primary"
+                        color="warning"
                         size="sm"
                         className="ms-2"
                         onClick={(e) => {
@@ -158,10 +159,10 @@ export default function PensionTable() {
                         handleOpenModal(pension);
                             }}
                         >
-                        Editar
+                       <CIcon icon={cilPen} />
                         </CButton>
                     <CButton color="danger" size="sm" className="ms-2">
-                      Eliminar
+                      <CIcon icon={cilTrash} />
                     </CButton>
                   </CTableDataCell>
                 </CTableRow>

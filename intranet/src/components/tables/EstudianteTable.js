@@ -1,5 +1,7 @@
 import * as XLSX from 'xlsx';
 import React, { useEffect, useState } from "react";
+import CIcon from '@coreui/icons-react';
+import { cilPen, cilTrash } from '@coreui/icons'; // Importa los iconos de CoreUI
 import { useNavigate } from "react-router-dom";
 import {
   CCard,
@@ -146,7 +148,7 @@ export default function EstudianteTable({ onSelectEstudiante }) {
           </div>
 
           <CTable hover responsive bordered align="middle">
-            <CTableHead color="warning">
+            <CTableHead color="success">
               <CTableRow>
                 <CTableHeaderCell scope="col" style={{ display: "none" }}>ID</CTableHeaderCell>
                 <CTableHeaderCell scope="col">Código</CTableHeaderCell>
@@ -188,29 +190,32 @@ export default function EstudianteTable({ onSelectEstudiante }) {
                   <CTableDataCell>{estudiante.email}</CTableDataCell>
                   <CTableDataCell>{estudiante.estado}</CTableDataCell>
                   <CTableDataCell>
-                    <CButton
-                      color="primary"
-                      size="sm"
-                      className="ms-2"
-                      onClick={(e) => {
-                        e.stopPropagation(); // Evita que se active el clic de fila
-                        handleOpenModal(estudiante);
-                      }}
-                    >
-                      Editar
-                    </CButton>
-                    <CButton
-                      color="danger"
-                      size="sm"
-                      className="ms-2"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleEliminar(estudiante.id);
-                      }}
-                    >
-                      Eliminar
-                    </CButton>
-                  </CTableDataCell>
+                      <div className="d-flex align-items-center"> {/* Usamos d-flex para poner los botones en línea */}
+                        <CButton
+                          color="warning"
+                          size="sm"
+                          className="ms-2"
+                          onClick={(e) => {
+                            e.stopPropagation(); // Evita que se active el clic de fila
+                            handleOpenModal(estudiante);
+                          }}
+                        >
+                          <CIcon icon={cilPen} /> {/* Icono de lápiz */}
+                        </CButton>
+                        
+                        <CButton
+                          color="danger"
+                          size="sm"
+                          className="ms-2"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleEliminar(estudiante.id);
+                          }}
+                        >
+                          <CIcon icon={cilTrash} /> {/* Icono de papelera */}
+                        </CButton>
+                      </div>
+                    </CTableDataCell>
                 </CTableRow>
               ))}
             </CTableBody>

@@ -1,42 +1,52 @@
 // controllers/pensionController.js
 const db = require("../db/db");
 exports.getPension = (req, res) => {
-    const query = `
-      SELECT 
-        p.id, 
-        p.id_matricula, 
-        p.monto, 
-        p.fecha, 
-        p.mes, 
-        p.estado, 
-        e.nombres, 
-        e.apellidos, 
-        g.grado
-      FROM 
-        pension p
-      JOIN 
-        matricula m ON p.id_matricula = m.id
-      JOIN 
-        estudiante e ON m.id_estudiante = e.id
-      JOIN 
-        grados g ON m.id_grado = g.id;
-    `;
+  const query = `
+    SELECT 
+      p.id, 
+      p.id_matricula, 
+      p.monto, 
+      p.fecha, 
+      p.mes, 
+      p.estado, 
+      e.nombres, 
+      e.apellidos, 
+      g.grado
+    FROM 
+      pension p
+    JOIN 
+      matricula m ON p.id_matricula = m.id
+    JOIN 
+      estudiante e ON m.id_estudiante = e.id
+    JOIN 
+      grados g ON m.id_grado = g.id;
+  `;
   
-    db.query(query, (err, rows) => {
-      if (err) {
-        console.error("Error al obtener pensiones con detalles", err);
-        return res.status(500).send("Error al obtener pensiones con detalles");
-      }
-  
-      const pensionesFormateadas = rows.map((pension) => ({
-        ...pension,
-        fecha: pension.fecha ? new Date(pension.fecha).toISOString().split('T')[0] : null,
-        mes: pension.mes ? new Date(pension.mes).toISOString().split('T')[0] : null,
-      }));
-  
-      res.json(pensionesFormateadas);
+  db.query(query, (err, rows) => {
+    if (err) {
+      console.error("Error al obtener pensiones con detalles", err);
+      return res.status(500).send("Error al obtener pensiones con detalles");
+    }
+
+    // Obtener el mes actual
+    const currentMonth = new Date().getMonth() + 1; // Mes actual (1-12)
+
+    // Filtrar las pensiones cuyo mes es menor o igual al mes actual
+    const pensionesFiltradas = rows.filter(pension => {
+      const pensionMonth = new Date(pension.mes).getMonth() + 1; // Obtener el mes de la pensión
+      return pensionMonth <= currentMonth; // Comparar con el mes actual
     });
-  };
+
+    const pensionesFormateadas = pensionesFiltradas.map((pension) => ({
+      ...pension,
+      fecha: pension.fecha ? new Date(pension.fecha).toISOString().split('T')[0] : null,
+      mes: pension.mes ? new Date(pension.mes).toISOString().split('T')[0] : null,
+    }));
+
+    res.json(pensionesFormateadas);
+  });
+};
+
   
 
 exports.createPension = (req, res) => {

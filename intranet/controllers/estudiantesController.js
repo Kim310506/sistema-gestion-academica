@@ -139,11 +139,9 @@ exports.createEstudiante = (req, res) => {
               ]);
               current.add(1, 'month').startOf('month');  // Avanza al siguiente mes correctamente
             }
-            
-
 
             const insertPensionQuery = `
-              INSERT INTO pension (id_matricula, monto, fecha, mes,estado)
+              INSERT INTO pension (id_matricula, monto, fecha, mes, estado)
               VALUES ?
             `;
 
@@ -153,16 +151,63 @@ exports.createEstudiante = (req, res) => {
                 return res.status(500).send('Matrícula creada, pero error al insertar pensiones');
               }
 
-              // Si todo fue exitoso
-              res.json({ message: 'Estudiante, apoderado, usuario, matrícula y pensiones creados correctamente', id: estudianteId });
-            });
+              // 4. Ahora, creamos las notas para el nuevo estudiante
+const selectGradosCursoQuery = `
+SELECT id_curso
+FROM grados_curso
+WHERE id_grado = ?
+`;
 
+db.query(selectGradosCursoQuery, [grado], (err, cursos) => {
+if (err) {
+  console.error('Error al obtener cursos del grado', err);
+  return res.status(500).send('Error al obtener cursos');
+}
+
+const bimestres = ['1', '2', '3', '4'];  // Bimestres para las notas
+const notas = [];
+
+cursos.forEach(curso => {
+  bimestres.forEach(bimestre => {
+    // Creamos las notas para cada bimestre, inicialmente todas con valores null
+    notas.push([
+      estudianteId,          // id_estudiante
+      curso.id_curso,        // id_grados_curso
+      bimestre,              // bimestre
+      null,                   // PC1
+      null,                   // PC2
+      null,                   // PC3
+      null,                   // PC4
+      null,                   // EM1
+      null,                   // EM2
+      null                    // EB
+    ]);
+  });
+});
+
+const insertNotasQuery = `
+  INSERT INTO notas (id_estudiante, id_grados_curso, bimestre, PC1, PC2, PC3, PC4, EM1, EM2, EB)
+  VALUES ?
+`;
+
+db.query(insertNotasQuery, [notas], (err) => {
+  if (err) {
+    console.error('Error al insertar notas', err);
+    return res.status(500).send('Matrícula y pensiones creadas, pero error al insertar notas');
+  }
+
+  // Si todo fue exitoso
+  res.json({ message: 'Estudiante, apoderado, usuario, matrícula, pensiones y notas creados correctamente', id: estudianteId });
+});
+              });
+            });
           });
         });
       }
     );
   });
 };
+
 exports.getEstudiante = (req, res) => {
   const { id } = req.params;
 

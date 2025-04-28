@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import CIcon from '@coreui/icons-react';
+import { cilPen, cilTrash } from '@coreui/icons'; // Importa los iconos de CoreUI
 import {
   CCard, CCardBody, CCardHeader,
   CTable, CTableHead, CTableRow, CTableHeaderCell, CTableBody, CTableDataCell,
@@ -157,14 +159,14 @@ export default function ContratoEmpleado() {
                       className="me-2"
                       onClick={() => handleEditClick(contrato)}
                     >
-                      Editar
+                      <CIcon icon={cilPen} />
                     </CButton>
                     <CButton
                       color="danger"
                       size="sm"
                       onClick={() => handleDelete(contrato.id)}
                     >
-                      Eliminar
+                     <CIcon icon={cilTrash} />
                     </CButton>
                   </CTableDataCell>
                 </CTableRow>
