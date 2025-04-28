@@ -17,7 +17,7 @@ export default function Footer() {
           <h3>Enlaces</h3>
           <ul>
             <li><Link to="/">Inicio</Link></li>
-            <li> <Link to="/propuesta">Propuesta Educativa</Link></li>
+            <li> <Link to="/propuestaeducativa">Propuesta Educativa</Link></li>
             <li><Link to="/nosotros">Nosotros</Link></li>
             <li><Link to="/contacto">Contacto</Link></li>
           </ul>

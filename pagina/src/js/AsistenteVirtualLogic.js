@@ -59,15 +59,15 @@ export const useAsistenteVirtual = () => {
                 acciones: [
                     {
                         texto: "🏫 Ver Inicial",
-                        accion: () => navigate('/propuesta')
+                        accion: () => navigate('/propuestaeducativa')
                     },
                     {
                         texto: "📚 Ver Primaria",
-                        accion: () => navigate('/propuesta')
+                        accion: () => navigate('/propuestaeducativa')
                     },
                     {
                         texto: "🎓 Ver Secundaria",
-                        accion: () => navigate('/propuesta')
+                        accion: () => navigate('/propuestaeducativa')
                     }
                 ]
             };
