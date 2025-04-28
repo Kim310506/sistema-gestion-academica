@@ -13,7 +13,7 @@ import Contacto from '../src/paginas/Contacto';
 import Reglamento from './paginas/ReglamentoInterno';
 import PropuestaEducativa from './paginas/PropuestEdu';
 
-import Sedes from '../src/paginas/Sedes';
+import Sedes from './paginas/Sedes';
 
 
 createRoot(document.getElementById('root')).render(
@@ -26,7 +26,6 @@ createRoot(document.getElementById('root')).render(
           <Route path="reglamento" element={<Reglamento />} />
           <Route path="sedes" element={<Sedes />} />
           <Route path="contacto" element={<Contacto />} />
-          <Route path="reglamento" element={<Reglamento />} />
           <Route path="propuestaeducativa" element={<PropuestaEducativa />} />
         </Route>
       </Routes>
