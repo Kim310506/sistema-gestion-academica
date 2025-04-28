@@ -1,0 +1,17 @@
+# Ignorar los directorios node_modules
+node_modules/
+
+# Ignorar los archivos de log
+*.log
+
+# Ignorar archivos de configuración específicos de editores
+.vscode/
+.idea/
+
+# Ignorar archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Ignorar archivos de lock si no los necesitas
+package-lock.json
+yarn.lock

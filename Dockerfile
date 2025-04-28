@@ -7,7 +7,7 @@ WORKDIR /app
 # 3. Copia todo tu proyecto al contenedor
 COPY . .
 
-# 4. Instala las dependencias de tus dos carpetas
+# 4. Instala las dependencias para ambas carpetas
 RUN cd pagina && npm install
 RUN cd intranet && npm install
 
@@ -17,4 +17,4 @@ EXPOSE 3000
 EXPOSE 3001
 
 # 6. Comando para iniciar los dos servidores
-CMD ["npm", "run", "dev"]
+CMD sh -c "cd pagina && npm run dev & cd intranet && npm run dev"
