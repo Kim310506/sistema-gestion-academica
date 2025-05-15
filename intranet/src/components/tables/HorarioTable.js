@@ -25,7 +25,41 @@ export default function Calendario() {
       .then((data) => setGrados(data))
       .catch((err) => console.error("Error al obtener grados:", err));
   }, []);
+useEffect(() => {
+  if (!gradoSeleccionado) return;
 
+  const fetchHorarios = async () => {
+    try {
+      const response = await fetch(`http://localhost:3001/api/horarios/${gradoSeleccionado}`);
+      const data = await response.json();
+
+      // Mapea los horarios y crea las claves con el formato hora-día
+      const cursosPreseleccionados = {};
+      data.forEach((item) => {
+        const key = `${item.hora}-${item.dia}`;  // Hora y día combinados
+        cursosPreseleccionados[key] = item.id_grado_curso;  // Asignamos el id del curso
+      });
+
+      console.log("Cursos preseleccionados:", cursosPreseleccionados);
+      setCursoSeleccionados(cursosPreseleccionados);  // Guardamos el estado
+    } catch (error) {
+      console.error("Error al cargar horarios:", error);
+    }
+  };
+
+  fetchHorarios();
+}, [gradoSeleccionado]);
+
+
+
+  const diasMap = {
+    "L": 1,
+    "M": 2,
+    "X": 3,
+    "J": 4,
+    "V": 5
+  };
+  
   // Cargar cursos del grado seleccionado
   const fetchCursos = (idGrado) => {
     if (idGrado) {
@@ -107,11 +141,11 @@ export default function Calendario() {
   const guardarCambios = () => {
     const datosAGuardar = Object.entries(cursoSeleccionados).map(
       ([key, idCurso]) => {
-        const [horaIndex, dia] = key.split("-");
+        const [horaIndex, diaLetra] = key.split("-");
         return {
           id_grado_curso: idCurso,
           hora: parseInt(horaIndex, 10),
-          dia,
+          dia: diasMap[diaLetra],
         };
       }
     );
@@ -189,44 +223,45 @@ export default function Calendario() {
             </CTableHead>
             <CTableBody>
   {horarios.map((hora, indexHora) => (
-    <CTableRow key={hora}>
-      <CTableDataCell>{hora}</CTableDataCell>
-      {hora === "10:50 - 11:10" ? (
-        <CTableDataCell
-          colSpan={5}
-          style={{ textAlign: "center", backgroundColor: "#f0ad4e" }}
-        >
-          RECESO
+  <CTableRow key={hora}>
+    <CTableDataCell>{hora}</CTableDataCell>
+    {hora === "10:50 - 11:10" ? (
+      <CTableDataCell
+        colSpan={5}
+        style={{ textAlign: "center", backgroundColor: "#f0ad4e" }}
+      >
+        RECESO
+      </CTableDataCell>
+    ) : (
+      dias.map((dia) => (
+        <CTableDataCell key={`${indexHora}-${dia}`}>
+         {modoEdicion ? (
+  <select
+    value={cursoSeleccionados[`${indexHora + 1}-${dia}`] || ""}
+    onChange={(e) => handleCursoChange(indexHora + 1, dia, e)}
+    style={{ width: "100%", padding: "5px" }}
+  >
+    <option value="">Seleccione Curso</option>
+    {cursos.map((curso) => (
+      <option key={curso.id_curso} value={curso.id_curso}>
+        {curso.curso}
+      </option>
+    ))}
+  </select>
+) : (
+  // Modo visualización: mostramos el curso asignado si existe
+  cursos.find(
+    (curso) =>
+      curso.id_curso === parseInt(cursoSeleccionados[`${indexHora + 1}-${dia}`])
+  )?.curso || "Sin Curso"
+)}
+
         </CTableDataCell>
-      ) : (
-        dias.map((dia) => (
-          <CTableDataCell key={`${indexHora}-${dia}`}>
-            {modoEdicion ? (
-              <select
-                value={cursoSeleccionados[`${indexHora + 1}-${dia}`] || ""}
-                onChange={(e) => handleCursoChange(indexHora + 1, dia, e)}
-                style={{ width: "100%", padding: "5px" }}
-              >
-                <option value="">Seleccione Curso</option>
-                {cursos.map((curso) => (
-                  <option key={curso.id_curso} value={curso.id_curso}>
-                    {curso.curso}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              // Modo visualización: buscar el curso asignado en cursoSeleccionados
-              cursos.find(
-                (curso) =>
-                  curso.id_curso ===
-                  parseInt(cursoSeleccionados[`${indexHora + 1}-${dia}`])
-              )?.curso || "Sin Curso"
-            )}
-          </CTableDataCell>
-        ))
-      )}
-    </CTableRow>
-  ))}
+      ))
+    )}
+  </CTableRow>
+))}
+
 </CTableBody>
 
           </CTable>

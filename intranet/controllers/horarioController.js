@@ -94,33 +94,29 @@ exports.postHorarios = (req, res) => {
 
 exports.getHorarios = (req, res) => {
     const idGrado = req.params.idGrado;
-  
-    // Verificar que el idGrado esté presente
+
     if (!idGrado) {
-      return res.status(400).json({ error: "Se debe proporcionar un ID de grado válido." });
+        return res.status(400).json({ error: "Se debe proporcionar un ID de grado válido." });
     }
-  
-    // Consulta para obtener los horarios para un grado específico
+
     const query = `
-      SELECT h.hora, h.dia, h.id_grado_curso, c.nombre
-      FROM horario h
-      JOIN cursos c ON h.id_grado_curso = c.id
-      WHERE h.id_grado_curso IN (SELECT id FROM grados WHERE id = ?)
-      ORDER BY h.hora, h.dia
+        SELECT 
+            h.hora, 
+            h.dia, 
+            gc.id AS id_grado_curso, 
+            c.nombre
+        FROM horario h
+        JOIN grados_curso gc ON h.id_grado_curso = gc.id
+        JOIN cursos c ON gc.id_curso = c.id
+        WHERE gc.id_grado = ?
+        ORDER BY h.hora, h.dia
     `;
-  
-    db.query(query, [idGrado], (err, rows) => {
-      if (err) {
-        console.error("Error al obtener horarios:", err);
-        return res.status(500).json({ error: "Hubo un error al obtener los horarios." });
-      }
-  
-      if (rows.length === 0) {
-        return res.status(404).json({ message: "No se encontraron horarios para este grado." });
-      }
-  
-      // Devolver los horarios encontrados
-      res.status(200).json(rows);
+
+    db.query(query, [idGrado], (err, results) => {
+        if (err) {
+            console.error("Error al obtener horarios:", err);
+            return res.status(500).json({ error: "Error al obtener los horarios." });
+        }
+        res.json(results);
     });
-  };
-  
+};

@@ -1,15 +1,12 @@
+// routes/apoderados.js
 const express = require("express");
 const router = express.Router();
-const db = require("../db/db"); // tu conexión a la base de datos
+const asistenciasController = require("../controllers/asistenciasController");
 
-router.get("/", (req, res) => {
-  db.query("SELECT * FROM asistencia", (err, results) => {
-    if (err) {
-      console.error("Error al obtener asistencias:", err);
-      return res.status(500).json({ error: "Error en el servidor" });
-    }
-    res.json(results);
-  });
-});
+// Rutas para la gestión de asistencia
+router.get("/", asistenciasController.getAsistencia);  // Obtener asistencia
+router.post("/", asistenciasController.createAsistencia);  // Crear asistencia
+router.put("/", asistenciasController.updateAsistencia);  // Actualizar asistencia
+router.delete("/:id_estudiante/:fecha/:id_grado_curso", asistenciasController.deleteAsistencia);  // Eliminar asistencia
 
 module.exports = router;

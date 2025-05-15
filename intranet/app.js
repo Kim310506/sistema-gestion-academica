@@ -14,6 +14,7 @@ const matriculaRoutes = require("./routes/matricula");
 const pensionRoutes = require("./routes/pension");
 const notasRoutes = require("./routes/notas");
 const horariosRoutes = require("./routes/horario");
+const asistenciasRoutes = require("./routes/asistencia");
 
 // Middlewares
 app.use(cors());
@@ -37,7 +38,7 @@ app.use("/api/matricula", matriculaRoutes);
 app.use("/api/pension", pensionRoutes);
 app.use("/api/notas", notasRoutes);
 app.use("/api/horarios", horariosRoutes);
-
+app.use("/api/asistencias", asistenciasRoutes);
 const PORT = 3001;
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
